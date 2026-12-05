@@ -49,7 +49,7 @@ class ChatsTable(BigIntAuditBase):
     direct_key: orm.Mapped[str | None] = orm.mapped_column(sa.String(length=64), nullable=True, unique=True)
 
     members: orm.Mapped[list[ChatMembersTable]] = orm.relationship(
-        "ChatMembersTable", lazy="noload", uselist=True, viewonly=True
+        "ChatMembersTable", lazy="raise", uselist=True, viewonly=True
     )
 
     unread_count: orm.Mapped[int] = orm.query_expression(default_expr=sa.literal(0))
@@ -60,7 +60,7 @@ class ChatsTable(BigIntAuditBase):
             orm.foreign(ChatsTable.last_message_id) == MessagesTable.id,
             MessagesTable.deleted_at.is_(None),
         ),
-        lazy="noload",
+        lazy="raise",
         uselist=False,
         viewonly=True,
     )
