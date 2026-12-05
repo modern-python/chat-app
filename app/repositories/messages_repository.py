@@ -5,7 +5,7 @@ from collections.abc import Sequence
 
 import sqlalchemy as sa
 from advanced_alchemy.exceptions import NotFoundError, wrap_sqlalchemy_exception
-from advanced_alchemy.filters import LimitOffset
+from advanced_alchemy.filters import LimitOffsetFilter
 from advanced_alchemy.repository import DEFAULT_ERROR_MESSAGE_TEMPLATES, SQLAlchemyAsyncRepository
 from advanced_alchemy.service import SQLAlchemyAsyncRepositoryService
 from sqlalchemy.dialects import postgresql
@@ -84,7 +84,7 @@ class MessagesRepository(SQLAlchemyAsyncRepositoryService[tables.MessagesTable])
         ]
         if after_id is not None:
             filters.append(tables.MessagesTable.id > after_id)
-            return await self.get_many(*filters, LimitOffset(limit=limit, offset=0), order_by=[("id", False)])
+            return await self.get_many(*filters, LimitOffsetFilter(limit=limit, offset=0), order_by=[("id", False)])
         if before_id is not None:
             filters.append(tables.MessagesTable.id < before_id)
-        return await self.get_many(*filters, LimitOffset(limit=limit, offset=0), order_by=[("id", True)])
+        return await self.get_many(*filters, LimitOffsetFilter(limit=limit, offset=0), order_by=[("id", True)])

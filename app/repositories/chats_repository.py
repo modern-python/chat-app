@@ -15,7 +15,6 @@ from app.database import tables
 _WITH_MEMBERS: typing.Final[dict[str, typing.Any]] = {
     "load": [orm.joinedload(tables.ChatsTable.members)],
     "uniquify": True,
-    # A chat already in the identity map keeps its noload members without this.
     "execution_options": {"populate_existing": True},
 }
 
