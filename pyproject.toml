@@ -10,7 +10,7 @@ dependencies = [
     "litestar[jwt]",
     "lite-bootstrap[litestar-all]",
     "modern-di-litestar>=4,<5",
-    "advanced-alchemy>=1.13.0b4",
+    "advanced-alchemy>=1.13.0b5",
     "pydantic-settings",
     "granian[uvloop]",
     "argon2-cffi",
